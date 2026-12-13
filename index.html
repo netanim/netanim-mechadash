@@ -366,7 +366,7 @@ footer img{width:220px;height:auto;display:block}
         <button class="btn" type="button" id="dl">הורדת ההזמנה</button>
         <a class="btn ghost" id="wa" href="https://wa.me/" target="_blank" rel="noopener">שליחה בווצאפ</a>
       </div>
-      <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" id="cp" style="flex:0 1 auto">העתקת נוסח ההודעה</button></div>
+      <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" id="cpi" style="flex:0 1 auto">העתקת התמונה</button><button class="btn ghost" type="button" id="cp" style="flex:0 1 auto">העתקת נוסח ההודעה</button></div>
       <p class="status muted" id="st" aria-live="polite"></p>
       <p class="muted">בטלפון, "שליחה בווצאפ" שולח את תמונת ההזמנה עצמה: בוחרים ווצאפ ואת מי שרוצים. במחשב נפתח ווצאפ עם נוסח ההזמנה, ואת התמונה שהורדתם מצרפים להודעה.</p>
     </div>
@@ -593,6 +593,9 @@ $('dl').addEventListener('click',async()=>{
     await dlns.save({filename:'הזמנה-נטענים-מחדש.png',data:blob});st.textContent='ההזמנה נשמרה.';}
   catch(e){st.textContent=e&&e.code==='declined'?'ההורדה בוטלה.':'אפשר לשמור את ההזמנה בלחיצה ימנית (או לחיצה ארוכה בטלפון) על התמונה ובחירה ב"שמירת תמונה".'}
 });
+$('cpi').addEventListener('click',async()=>{try{if(!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write)throw 0;
+  await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>r(curFile()))})]);st.textContent='התמונה הועתקה. מדביקים אותה בצ׳אט בווצאפ, ואז מעתיקים ומדביקים את נוסח ההודעה.'}
+  catch(e){st.textContent='בדפדפן הזה אי אפשר להעתיק תמונה. אפשר להוריד את ההזמנה ולגרור אותה לווצאפ.'}});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(waText(data()));st.textContent='נוסח ההודעה הועתק.'}catch(e){st.textContent='לא הצלחנו להעתיק. אפשר לפתוח את ווצאפ דרך הכפתור.'}});
 /* plan builder */
 const PH=(h,p)=>`<div class="ph sm"><h3>${h}</h3><p>(${p})</p></div>`;
