@@ -256,8 +256,26 @@ h2.acct{font:inherit;margin:0;letter-spacing:0}
 .rem .muted{margin:6px 0 10px}
 .blue .hint,.blue .f small{color:#b9d3ea}
 .blue .rem{border-color:rgba(255,255,255,.25)}
-.recw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
-@media(max-width:700px){.recw{grid-template-columns:minmax(0,1fr)}}
+.rt{display:grid;gap:0;margin-top:8px}
+.rr{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:0 16px;position:relative}
+.rr:not(.rh)::before{content:"";position:absolute;right:21px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.18)}
+.rr:nth-child(2)::before{top:44px}.rr:last-child::before{bottom:auto;height:30px}
+.rh{position:sticky;top:62px;z-index:2;background:var(--blue);padding:10px 0 12px}
+.rh b{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}
+.rh svg{width:26px;height:26px}
+.rs{display:flex;gap:14px;align-items:flex-start;padding:22px 0;position:relative;z-index:1}
+.rs i{flex:none;width:45px;height:45px;border-radius:50%;background:var(--cyan);color:var(--blue);font:900 20px Heebo,sans-serif;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 5px var(--blue)}
+.rs i.rg{background:var(--green)}
+.rs span{display:grid;gap:2px;padding-top:8px}.rs b{font-size:20px;line-height:1.2}.rs small{color:#b9d3ea;font-size:14px}
+.rc{margin:12px 0;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);border-top:4px solid var(--cyan);font-size:16px}
+.rc.rb{border-top-color:var(--orange)}
+.rc.rx{grid-column:2/-1;border-top:4px solid;border-image:linear-gradient(to left,var(--cyan) 50%,var(--orange) 50%) 1;border-radius:0 0 16px 16px}
+.rc p{margin:0 0 6px;color:#e3eef8}.rc .rn{font-weight:800;font-size:18px;color:#fff}
+.rc a{color:var(--cyan);font-weight:700}
+.rq{margin:0;padding-inline-start:20px;color:#e3eef8;display:grid;gap:4px}
+.rc .ph.sm{margin-top:10px}.rc .ph p{color:var(--grey);margin:0}
+@media(max-width:760px){.rr{grid-template-columns:minmax(0,1fr)}.rh{display:none}.rr::before{display:none}.rs{padding:20px 0 4px}.rs i{box-shadow:none}.rc{margin:8px 0}.rc.rx{grid-column:auto}.rc::before{content:attr(data-l);display:block;font-size:13px;font-weight:800;letter-spacing:.02em;color:#b9d3ea;margin-bottom:6px}}
+
 @media(max-width:700px){.albw,.af{grid-template-columns:minmax(0,1fr)}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
@@ -267,7 +285,7 @@ footer img{width:220px;height:auto;display:block}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>נטענים מחדש</b><a href="#invite">הזמנה למפגש</a><a href="#before">רגע לפני</a><a href="#flow">מהלך המפגש</a><a href="#recs">המלצת הצוות</a><a href="#album">אלבום</a></div></nav>
+<nav><div class="wrap"><b>נטענים מחדש</b><a href="#invite">הזמנה למפגש</a><a href="#before">רגע לפני</a><a href="#flow">בונים מפגש</a><a href="#recs">המלצת הצוות</a><a href="#album">אלבום</a></div></nav>
 
 <header class="band blue hero">
   <div class="wrap">
@@ -348,8 +366,7 @@ footer img{width:220px;height:auto;display:block}
 <section class="band" id="flow">
   <div class="wrap">
     <h2>מהלך המפגש</h2>
-    <p class="lead" style="margin-top:12px">בכל שלב בוחרים את האפשרות שמתאימה לכם, ובסוף מקבלים מערך מלא להורדה.</p>
-    <div id="path" aria-live="polite"></div>
+        <div id="path" aria-live="polite"></div>
   </div>
 </section>
 
@@ -357,10 +374,18 @@ footer img{width:220px;height:auto;display:block}
 <section class="band blue" id="recs">
   <div class="wrap">
     <h2>המלצת הצוות</h2>
-    <div class="recw">
-      <div class="ph"><h3>אפשרות 1</h3><p>(שם ההמלצה ותיאור קצר)</p></div>
-      <div class="ph"><h3>אפשרות 2</h3><p>(שם ההמלצה ותיאור קצר)</p></div>
-    </div>
+    <div class="rt" role="table" aria-label="השוואה בין שני סוגי המפגשים">
+<div class="rr rh" role="row"><span role="columnheader" class="rs0"></span><b role="columnheader" class="ra"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>מפגש א׳</b><b role="columnheader" class="rb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#f04e2d"/></svg>מפגש ב׳</b></div>
+<div class="rr goal" role="row"><div class="rs" role="rowheader"><i class="rg">★</i><span><b>מטרה</b></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><div class="ph sm"><h3>מטרת המפגש</h3><p>(מה המטרה של מפגש מסוג א׳)</p></div></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><div class="ph sm"><h3>מטרת המפגש</h3><p>(מה המטרה של מפגש מסוג ב׳)</p></div></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>1</i><span><b>פתיחה: ספידייטינג</b><small>בזוגות או בשלשות · רשות</small></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><p class="rn">מה טוב סביבנו</p><ul class="rq"><li>מקום באזור ששווה להכיר</li><li>חדשות טובות ששמעתי לאחרונה</li></ul></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><p class="rn">מה טוב אצלי</p><ul class="rq"><li>משהו טוב שקרה לי לאחרונה</li><li>חדשות טובות ששמעתי לאחרונה</li><li>ספר, סרט או סדרה טובה שקראתי או צפיתי בה לאחרונה</li></ul></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>2</i><span><b>מסגור</b><small>7–10 דקות</small></span></div><div class="rc rx" role="cell" data-l="בשני המפגשים"><p>זהה בשני המפגשים: רצף, מטרת המפגש, איפה הרבעון עומד ומהלך הערב.</p><div class="ph sm"><h3>דגשים למסגור</h3><p>(באחריות השטח)</p></div></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>3</i><span><b>חכמת הלב</b><small>ברביעיות</small></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><p class="rn">מה שלומי?</p><ul class="rq"><li>מה שלומי?</li><li>מה שלומי בתנועה?</li><li>מה שלומי במדינה?</li></ul></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><p class="rn">כרטיסיית הסוללה</p><ul class="rq"><li>מה מצב הסוללה שלי?</li><li>מה גומר לי מהר את הסוללה?</li><li>מה מטעין אותי?</li><li>במה אני מטעין אחרים?</li></ul><div class="ph sm"><h3>כרטיסיית הסוללה המעוצבת</h3><p>(בעדכון ללוגו ולמיתוג החדש של הרבעון)</p></div></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>4</i><span><b>הקשבה</b><small>הכנה לשיחה</small></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><p class="rn">מי אני בשיח?</p><p>משחק פתיחה קצר שמלמד להקשיב באמת. <a href="https://conversation-who-am-i.vercel.app/" target="_blank" rel="noopener">למשחק</a></p></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><p class="rn">הקדמה להקשבה</p><div class="ph sm"><h3>הקדמה להקשבה</h3><p>(הקדמה מותאמת למשחק עצמו, שעוסקת בהקשבה)</p></div></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>5</i><span><b>דיון</b><small>ליבת הערב</small></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><p class="rn">קפה שיחה: סוגיה אחת</p><p>מתודת עומק אחת. אפשר להחליט יחד מראש על מה מדברים.</p><ul class="rq"><li>כל משתתף מדבר 2 דקות על סוגיה אקטואלית</li><li>האחרים שואלים בשלוש דרגות חוזק: חלש, בינוני, חזק</li><li>התייחסות, שאלות ושיתוף</li></ul><div class="ph sm"><h3>קלף הקפה: חזק, בינוני, חלש</h3><p>(במיתוג החדש של הרבעון)</p></div></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><p class="rn">קלפים שמזמינים שיחה</p><ul class="rq"><li>שאלות שמגרות את השיחה, ואחריהן שאלות העמקה</li><li>שאלה שיש לי על משהו שמישהו אחר אמר</li><li>משהו שלא אמרת</li></ul><div class="ph sm"><h3>הקלפים</h3><p>(הקלפים עצמם)</p></div></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>6</i><span><b>תקווה ואוויר</b><small>בוחרים שאלה אחת</small></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><p class="rn">תקווה ואחריות</p><ul class="rq"><li>מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?</li><li>איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?</li><li>מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?</li><li>מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?</li></ul><div class="ph sm"><h3>שאלה על אחריות</h3><p>(השאלה שתתווסף לרשימה)</p></div></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><p class="rn">תקווה</p><ul class="rq"><li>מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?</li><li>איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?</li><li>מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?</li><li>מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?</li></ul></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>7</i><span><b>רפלקציה</b><small>סיום הערב</small></span></div><div class="rc rx" role="cell" data-l="בשני המפגשים"><p class="rn">לב, ראש, רגליים</p><p>כל משתתף מגדיר לעצמו מה הוא לוקח איתו הביתה.</p></div></div>
+<div class="rr" role="row"><div class="rs" role="rowheader"><i>8</i><span><b>דברי סיכום</b></span></div><div class="rc rx" role="cell" data-l="בשני המפגשים"><div class="ph sm"><h3>דברי סיכום ומבט קדימה</h3><p>(באחריות השטח)</p></div></div></div>
+</div>
   </div>
 </section>
 <section class="band" id="album">
@@ -593,7 +618,7 @@ function makePlan(){
 drawPlan(false);
 /* accordion */
 const ACC=[['invite','הזמנה למפגש','מכינים הזמנה מעוצבת, מורידים ושולחים בווצאפ','<img id="thumb" alt="" aria-hidden="true">'],
- ['flow','מהלך המפגש','צרו מפגש בהתאמה אישית','<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg>'],
+ ['flow','בונים את המפגש בעצמכם','בוחרים בכל שלב את האפשרות שמתאימה לכם, ומקבלים מערך מלא להורדה','<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg>'],
  ['recs','המלצת הצוות','שתי אפשרויות לשני סוגי מפגשים','<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8 A40 40 0 0 0 8 48 H48Z" fill="#16c3ea"/><path d="M48 8 A40 40 0 0 1 88 48 H48Z" fill="#f04e2d"/><path d="M8 52 H48 V92 A40 40 0 0 1 8 52Z" fill="#fff"/><path d="M52 52 H88 A36 36 0 0 1 52 88Z" fill="#8dc63f"/></svg>'],
  ['album','אלבום התמונות שלנו','מצלמים במפגש ומעלים את התמונות לאלבום המשותף של כל הקהילות','<svg viewBox="0 0 96 80" aria-hidden="true"><rect x="5" y="17" width="86" height="56" rx="11" fill="none" stroke="#042e5f" stroke-width="6"/><rect x="62" y="4" width="22" height="12" rx="4" fill="#8dc63f"/><path d="M48 26 A20 20 0 0 0 48 66Z" fill="#16c3ea"/><path d="M48 26 A20 20 0 0 1 48 66Z" fill="#f04e2d"/></svg>']];
 const accOpen={};
