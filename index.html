@@ -91,6 +91,7 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 .preview img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 10px 30px rgba(4,46,95,.18)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acts .btn{flex:1 1 180px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .status{min-height:1.5em;font-size:15px;margin-top:8px}
 /* before */
 .before{padding-bottom:clamp(130px,14vw,170px)}
@@ -398,8 +399,8 @@ footer img{width:220px;height:auto;display:block}
         <label class="f"><span>שעת המפגש <small>(בשביל התזכורות)</small></span><input type="time" id="a_time"></label>
         <label class="f">מקום<input id="a_place" required maxlength="60" placeholder="יישוב או כתובת"></label>
         <label class="f span">תמונות<input type="file" id="a_files" accept="image/*" multiple required></label>
-        <p class="hint span">קהילה, תאריך, מקום ותמונות הם שדות חובה. התמונות נשמרות בתיקייה של המפגש באלבום התנועתי.</p>
-        <div class="acts span"><button class="btn" type="submit">שליחת התמונות לאלבום</button></div>
+        <p class="hint span">קהילה, תאריך, מקום ותמונות הם שדות חובה. כל התמונות נשמרות באלבום המשותף של התנועה.</p>
+        <div class="acts span"><button class="btn" type="submit">שליחת התמונות לאלבום</button><a class="btn ghost" href="https://drive.google.com/drive/folders/1LOS7Mg_1WEPriSyzDPSEV5Ifv1qBruEP" target="_blank" rel="noopener">לצפייה באלבום<span class="sr"> (נפתח בחלון חדש)</span></a></div>
         <p class="status span" id="ast" aria-live="polite"></p>
       </form>
       
@@ -631,7 +632,7 @@ ACC.forEach(([id,t,sub,ic])=>{const sec=$(id);sec.classList.add('acc');const bod
   document.querySelectorAll(`a[href="#${id}"]`).forEach(l=>l.addEventListener('click',e=>{e.preventDefault();accOpen[id](true,true)}))});
 if(accOpen[location.hash.slice(1)])accOpen[location.hash.slice(1)](true,true);
 /* album + reminders */
-const ALBUM_URL='';const TIPS=[];const SITE='https://noabrautbar-ctrl.github.io/netanim-mechadash/';
+const ALBUM_URL='';const TIPS=[];const SITE='https://noabrautbar-ctrl.github.io/netanim-mechadash/';const ALBUM_VIEW='https://drive.google.com/drive/folders/1LOS7Mg_1WEPriSyzDPSEV5Ifv1qBruEP';
 const ad=()=>({comm:$('a_comm').value.trim(),date:$('a_date').value,time:$('a_time').value,place:$('a_place').value.trim()});
 async function saveFile(name,blob,stEl,okMsg){try{if(!dlns&&window.claude&&window.claude.use)dlns=await window.claude.use('downloads');
   if(!dlns){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);stEl.textContent=okMsg;return}
@@ -646,7 +647,7 @@ $('r1').addEventListener('click',()=>{const a=needDate();if(!a)return;if(!a.time
   const desc='עוד שעה מתחיל המפגש. זה הזמן להיזכר לצלם תמונות טובות לאלבום התנועתי.'+(TIPS.length?'\nטיפים:\n'+TIPS.map(t=>'• '+t).join('\n'):'')+'\n'+SITE+'#album';
   saveFile('תזכורת-לצלם.ics',new Blob([ics(st,90,`נטענים מחדש · מפגש${a.comm?' '+a.comm:''}`,desc,60)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
 $('r2').addEventListener('click',()=>{const a=needDate();if(!a)return;const st=parseD(a.date);st.setDate(st.getDate()+1);st.setHours(10,0,0,0);
-  saveFile('תזכורת-להעלות-תמונות.ics',new Blob([ics(st,15,'להעלות את התמונות מהמפגש לאלבום','הגיע הזמן לשתף את התמונות מהמפגש באלבום התנועתי של הרבעון.\n'+SITE+'#album',0)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
+  saveFile('תזכורת-להעלות-תמונות.ics',new Blob([ics(st,15,'להעלות את התמונות מהמפגש לאלבום','הגיע הזמן לשתף את התמונות מהמפגש באלבום התנועתי של הרבעון.\n'+SITE+'#album\nלצפייה באלבום: '+ALBUM_VIEW,0)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.86).split(',')[1])};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 $('af').addEventListener('submit',async e=>{e.preventDefault();const a=ad();const files=[...$('a_files').files];const miss=[['a_comm',a.comm],['a_date',a.date],['a_place',a.place],['a_files',files.length]].filter(x=>!x[1]);
   if(miss.length){$('ast').textContent='חסרים פרטי חובה: קהילה, תאריך, מקום ותמונות.';$(miss[0][0]).focus();return}
