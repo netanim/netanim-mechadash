@@ -267,6 +267,7 @@ h2.acct{font:inherit;margin:0;letter-spacing:0}
 #album+footer{border-top:1px solid rgba(255,255,255,.18)}
 @media(max-width:760px){.mtiles{grid-template-columns:minmax(0,1fr)}.mt{min-height:0}}
 .bcard{margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.bcard img{width:170px;height:auto;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.25);display:block}.bcard figcaption .btn{min-height:42px;font-size:15px;padding:8px 16px}
+.calbox{padding-block:clamp(28px,4vw,48px);border-bottom:4px solid var(--green)}.calbox h2{font-size:clamp(30px,4vw,46px)}.calbox .ck{color:var(--cyan);font-weight:800;margin:0 0 4px}.calbox .acts{max-width:640px}
 /* album */
 .tips{margin-top:14px;border-top:4px solid var(--green);padding-top:12px}.tips h4{font-size:18px;margin:0 0 6px}.tips ul{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:16px}
 
@@ -482,11 +483,11 @@ function syncH(h){const g=parseD($('gdate').value);if(h&&g){const p=hParts(g);if
  if(!h){const d=HMAP.get($('hm').value+'|'+$('hd').value);if(d)$('gdate').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}render()}
 function data(){
   const dm=document.querySelector('input[name=dm]:checked').value;d0=dm;
-  let l1='',l2='',cn=0;
-  if(dm==='g'){const d=parseD($('gdate').value);if(d){l1=`יום ${WD[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;l2=hebDate(d);cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
-  else{const d=HMAP.get($('hm').value+'|'+$('hd').value);if(d){l1=`יום ${WD[d.getDay()]}, ${hebDate(d)}`;l2=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
+  let l1='',l2='',cn=0,day=null;
+  if(dm==='g'){const d=parseD($('gdate').value);if(d){day=d;l1=`יום ${WD[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;l2=hebDate(d);cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
+  else{const d=HMAP.get($('hm').value+'|'+$('hd').value);if(d){day=d;l1=`יום ${WD[d.getDay()]}, ${hebDate(d)}`;l2=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
   const t1=$('t1').value,t2=$('t2').value;
-  return{comm:$('comm').value.trim(),l1,l2,cn,timeTxt:t1?(t2?`${t1}–${t2}`:t1):'',place:$('place').value.trim(),rsvp:$('rsvp').value.trim(),note:$('note').value.trim(),th:document.querySelector('input[name=th]:checked').value};
+  return{day,t1,t2,comm:$('comm').value.trim(),l1,l2,cn,timeTxt:t1?(t2?`${t1}–${t2}`:t1):'',place:$('place').value.trim(),rsvp:$('rsvp').value.trim(),note:$('note').value.trim(),th:document.querySelector('input[name=th]:checked').value};
 }
 
 /* canvas invitation 1080x1350 */
@@ -552,8 +553,23 @@ function waText(d){
   if(d.place)L.push(`איפה: ${d.place}`);
   if(d.note)L.push('',d.note);
   if(d.rsvp)L.push('',`לאישור הגעה: ${d.rsvp}`);
+  const ev=calEv(d);
+  if(ev){L.push('','להוספה ליומן גוגל:',gcalURL(ev),'','להוספה ליומן באייפון או באאוטלוק:',PAGE_URL+'?ev='+b64u(JSON.stringify(ev)))}
   L.push('','הרבעון הרביעי');return L.join('\n');
 }
+const PAGE_URL='https://noabrautbar-ctrl.github.io/netanim-mechadash/';
+const p2=n=>String(n).padStart(2,'0');
+const ymd=dt=>`${dt.getFullYear()}${p2(dt.getMonth()+1)}${p2(dt.getDate())}`;
+const ymdhm=dt=>`${ymd(dt)}T${p2(dt.getHours())}${p2(dt.getMinutes())}00`;
+function calEv(d){if(!d.day)return null;const st=new Date(d.day);let s,e;
+  if(d.t1){const [h,m]=d.t1.split(':').map(Number);st.setHours(h,m,0,0);let en;if(d.t2){const [h2,m2]=d.t2.split(':').map(Number);en=new Date(st);en.setHours(h2,m2,0,0);if(en<=st)en.setDate(en.getDate()+1)}else en=new Date(st.getTime()+90*60000);s=ymdhm(st);e=ymdhm(en)}
+  else{const en=new Date(st);en.setDate(en.getDate()+1);s=ymd(st);e=ymd(en)}
+  return{t:'נטענים מחדש'+(d.comm?' · '+d.comm:''),s,e,l:d.place||'',r:d.rsvp||''}}
+const evDet=ev=>'מפגש קהילות נפגשות סביב חנוכה · הרבעון הרביעי'+(ev.r?'\nלאישור הגעה: '+ev.r:'');
+function gcalURL(ev){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.t)+'&dates='+ev.s+'/'+ev.e+'&ctz=Asia/Jerusalem'+(ev.l?'&location='+encodeURIComponent(ev.l):'')+'&details='+encodeURIComponent(evDet(ev))}
+function b64u(t){const b=new TextEncoder().encode(t);let r='';b.forEach(c=>r+=String.fromCharCode(c));return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(t){const r=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0)))}
+
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
@@ -668,6 +684,18 @@ if(['flow','recs'].includes(location.hash.slice(1)))openPane(location.hash.slice
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.r;const L=k?'ב׳':'א׳';const pk=STG.map(()=>k);
   const doc=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>נטענים מחדש · מפגש ${L}</title><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet"><style>body{margin:24px}${PLAN_CSS}</style></head><body>${planHTML(pk,'מפגש מוכן · מפגש '+L)}</body></html>`;
   saveFile(`נטענים-מחדש-מפגש-${k?'ב':'א'}.html`,new Blob([doc],{type:'text/html'}),$('rst'),`מפגש ${L} ירד. פותחים את הקובץ בדפדפן, ומשם אפשר גם להדפיס.`)}));
+/* calendar link from invitation */
+(function(){const q=new URLSearchParams(location.search).get('ev');if(!q)return;let ev;try{ev=JSON.parse(unb64u(q))}catch(e){return}if(!ev||!ev.s)return;
+  const pd=t=>{const y=+t.slice(0,4),m=+t.slice(4,6)-1,d=+t.slice(6,8),h=t.length>8?+t.slice(9,11):0,mi=t.length>8?+t.slice(11,13):0;return new Date(y,m,d,h,mi)};
+  const st=pd(ev.s),en=pd(ev.e),allDay=ev.s.length===8;
+  const when=`יום ${WD[st.getDay()]}, ${hebDate(st)} · ${st.getDate()}.${st.getMonth()+1}.${st.getFullYear()}`+(allDay?'':` · ${p2(st.getHours())}:${p2(st.getMinutes())}`);
+  const box=document.createElement('section');box.className='calbox band blue';box.setAttribute('aria-labelledby','calH');
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML=`<div class="wrap"><p class="ck">הוזמנתם למפגש</p><h2 id="calH">${esc(ev.t)}</h2><p>${esc(when)}${ev.l?'<br>'+esc(ev.l):''}</p><div class="acts"><a class="btn" href="${gcalURL(ev)}" target="_blank" rel="noopener">הוספה ליומן גוגל</a><button class="btn ghost" type="button" id="calI">הוספה ליומן באייפון או באאוטלוק</button></div><p class="status" id="calSt" aria-live="polite"></p></div>`;
+  document.querySelector('nav').after(box);
+  $('calI').onclick=()=>{const now=new Date();const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//netanim//he','BEGIN:VEVENT','UID:'+now.getTime()+'@netanim','DTSTAMP:'+ymdhm(now),allDay?'DTSTART;VALUE=DATE:'+ev.s:'DTSTART:'+ev.s,allDay?'DTEND;VALUE=DATE:'+ev.e:'DTEND:'+ev.e,'SUMMARY:'+icsE(ev.t),...(ev.l?['LOCATION:'+icsE(ev.l)]:[]),'DESCRIPTION:'+icsE(evDet(ev)),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsE(ev.t),'TRIGGER:-PT120M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+    saveFile('netanim-mechadash.ics',new Blob([lines.join('\r\n')],{type:'text/calendar'}),$('calSt'),'הקובץ ירד. פותחים אותו ומאשרים הוספה ליומן.')};
+  box.scrollIntoView();})();
 /* album + reminders */
 const ALBUM_URL='';const TIPS=['תמיד עדיף לצלם לאורך.', 'תפסו כמה שיותר אנשים בפריים, כדי שהחדר ייראה מלא.', 'אם מצלמים וידאו, עוברים לאט על החדר בלי תנועות חדות, כמו סקירה של המקום.', 'נקו את העדשה לפני שמתחילים.', 'אם יושבים יחד אנשים מגוונים, תפסו את הרגע הזה.'];const SITE='https://noabrautbar-ctrl.github.io/netanim-mechadash/';const ALBUM_VIEW='https://drive.google.com/drive/folders/1LOS7Mg_1WEPriSyzDPSEV5Ifv1qBruEP';
 const ad=()=>({comm:$('a_comm').value.trim(),date:$('a_date').value,time:$('a_time').value,place:$('a_place').value.trim()});
@@ -676,8 +704,8 @@ async function saveFile(name,blob,stEl,okMsg){try{if(!dlns&&window.claude&&windo
   await dlns.save({filename:name,data:blob});stEl.textContent=okMsg}catch(e){stEl.textContent=e&&e.code==='declined'?'ההורדה בוטלה.':'לא הצלחנו לשמור את התזכורת כאן.'}}
 const icsT=(dt)=>`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
 const icsE=t=>t.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
-function ics(start,mins,sum,desc,alarmMin){const end=new Date(start.getTime()+mins*60000);const now=new Date();
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//netanim//he','BEGIN:VEVENT','UID:'+now.getTime()+'@netanim','DTSTAMP:'+icsT(now),'DTSTART:'+icsT(start),'DTEND:'+icsT(end),'SUMMARY:'+icsE(sum),'DESCRIPTION:'+icsE(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsE(sum),`TRIGGER:-PT${alarmMin}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function ics(start,mins,sum,desc,alarmMin,loc){const end=new Date(start.getTime()+mins*60000);const now=new Date();
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//netanim//he','BEGIN:VEVENT','UID:'+now.getTime()+'@netanim','DTSTAMP:'+icsT(now),'DTSTART:'+icsT(start),'DTEND:'+icsT(end),...(loc?['LOCATION:'+icsE(loc)]:[]),'SUMMARY:'+icsE(sum),'DESCRIPTION:'+icsE(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsE(sum),`TRIGGER:-PT${alarmMin}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function needDate(){const a=ad();if(!a.date){$('ast').textContent='כדי לקבל תזכורת, בחרו קודם את תאריך המפגש.';$('a_date').focus();return null}return a}
 $('r1').addEventListener('click',()=>{const a=needDate();if(!a)return;if(!a.time){$('ast').textContent='כדי לקבל תזכורת שעה לפני, הוסיפו את שעת המפגש.';$('a_time').focus();return}
   const st=parseD(a.date);const [h,m]=a.time.split(':').map(Number);st.setHours(h,m,0,0);
@@ -700,6 +728,7 @@ logoB.onload=logoW.onload=go;
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 60px Heebo'),document.fonts.load('700 30px Heebo'),document.fonts.load('400 30px Heebo'),document.fonts.load('500 30px Heebo')]):Promise.resolve()).then(go,go);
 go();
 }
+
 </script>
 </body>
 </html>
