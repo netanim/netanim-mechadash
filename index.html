@@ -577,7 +577,12 @@ document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('chang
 $('moreBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('moreBtn').setAttribute('aria-expanded',String(o));$('moreBtn').textContent=o?'הצגת פחות':'להמשך קריאה'});
 if(matchMedia('(hover: hover)').matches)document.querySelectorAll('.before .item').forEach(d=>{d.addEventListener('mouseenter',()=>d.open=true);d.addEventListener('mouseleave',()=>d.open=false)});
 function curFile(){const u=$('out').src;const b=atob(u.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],'netanim-mechadash.png',{type:'image/png'})}
-$('wa').addEventListener('click',e=>{try{const f=curFile();if(navigator.canShare&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:waText(data())}).catch(()=>{})}}catch(err){}});
+const isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+$('wa').addEventListener('click',e=>{const txt=waText(data());
+  try{const f=curFile();if(isPhone&&navigator.canShare&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:txt}).catch(()=>{});return}}catch(err){}
+  // computer: open WhatsApp with the text and download the image to drag into the chat
+  e.preventDefault();window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(txt),'_blank','noopener');
+  try{saveFile('netanim-mechadash-invite.png',curFile(),$('st'),'ווצאפ נפתח עם נוסח ההודעה. בחרו קבוצה, ואז גררו לצ׳אט את תמונת ההזמנה שירדה למחשב.')}catch(err){}});
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
