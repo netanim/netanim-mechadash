@@ -247,6 +247,24 @@ h2.acct{font:inherit;margin:0;letter-spacing:0}
 .accb{padding-bottom:clamp(32px,4vw,64px);animation:rise .45s ease both}
 .accb>.wrap{margin-top:0}
 #genBody:not([hidden]){border-top:0;padding-top:0;margin-top:0}
+/* meeting tiles */
+.meet{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,48px)}
+.mtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.mt{display:flex;align-items:center;gap:18px;text-align:right;font:inherit;color:var(--blue);background:#fff;border:2px solid var(--line);border-top:6px solid var(--cyan);border-radius:22px;padding:26px 24px;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;min-height:150px}
+.mt+.mt{border-top-color:var(--orange)}
+.mt:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(4,46,95,.12)}
+.mt[aria-expanded=true]{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
+.mt+.mt[aria-expanded=true]{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.mt .ai{flex:none;width:72px}.mt .ai svg{width:100%;height:auto;max-height:72px}
+.mt .at{flex:1;display:grid;gap:6px}.mt .at b{font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.1}.mt .at small{font-size:16px;font-weight:500;color:#2d527c}
+.mt .chev{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--cyan);position:relative}
+.mt .chev::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(-45deg);transition:transform .25s}
+.mt[aria-expanded=true] .chev{background:var(--cyan)}.mt[aria-expanded=true] .chev::after{transform:translateY(3px) rotate(135deg)}
+.mt:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+#flow.mpane{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.rdl{margin-bottom:28px}.rdl p{margin:0 0 4px;color:#e3eef8}.rdl .acts{max-width:560px}
+#album+footer{border-top:1px solid rgba(255,255,255,.18)}
+@media(max-width:760px){.mtiles{grid-template-columns:minmax(0,1fr)}.mt{min-height:0}}
 /* album */
 .albw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .alh{font-size:24px;font-weight:800;margin-bottom:10px}
@@ -286,7 +304,7 @@ footer img{width:220px;height:auto;display:block}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>נטענים מחדש</b><a href="#invite">הזמנה למפגש</a><a href="#before">רגע לפני</a><a href="#flow">בונים מפגש</a><a href="#recs">המלצת הצוות</a><a href="#album">אלבום</a></div></nav>
+<nav><div class="wrap"><b>נטענים מחדש</b><a href="#invite">הזמנה למפגש</a><a href="#before">רגע לפני</a><a href="#flow">בונים מפגש</a><a href="#recs">מפגשים מוכנים</a><a href="#album">אלבום</a></div></nav>
 
 <header class="band blue hero">
   <div class="wrap">
@@ -364,17 +382,22 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp bat" viewBox="0 0 184 92" aria-hidden="true"><rect x="0" y="33" width="12" height="26" rx="4" fill="#fff"/><rect x="16" y="6" width="164" height="80" rx="16" fill="none" stroke="#fff" stroke-width="5"/><rect class="c c1" x="140" y="18" width="28" height="56" rx="7" fill="#8dc63f"/><rect class="c c2" x="104" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c3" x="68" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c4" x="32" y="18" width="28" height="56" rx="7" fill="#f04e2d"/></svg>
 </section>
 
-<section class="band" id="flow">
+<section class="band meet" id="meet" aria-label="מהלך המפגש">
+  <div class="wrap mtiles">
+    <button type="button" class="mt" data-p="flow" aria-expanded="false" aria-controls="flow"><span class="ai"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg></span><span class="at"><b>בונים את המפגש בעצמכם</b><small>בוחרים בכל שלב את האפשרות שמתאימה לכם, ומקבלים מערך מלא להורדה</small></span><span class="chev" aria-hidden="true"></span></button>
+    <button type="button" class="mt" data-p="recs" aria-expanded="false" aria-controls="recs"><span class="ai"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8 A40 40 0 0 0 8 48 H48Z" fill="#16c3ea"/><path d="M48 8 A40 40 0 0 1 88 48 H48Z" fill="#f04e2d"/><path d="M8 52 H48 V92 A40 40 0 0 1 8 52Z" fill="#042e5f"/><path d="M52 52 H88 A36 36 0 0 1 52 88Z" fill="#8dc63f"/></svg></span><span class="at"><b>מפגשים מוכנים</b><small>שתי אפשרויות לשני סוגי מפגשים</small></span><span class="chev" aria-hidden="true"></span></button>
+  </div>
+</section>
+<section class="band mpane" id="flow" hidden>
   <div class="wrap">
-    <h2>מהלך המפגש</h2>
         <div id="path" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="band plan" id="plan" hidden></section>
-<section class="band blue" id="recs">
+<section class="band blue mpane" id="recs" hidden>
   <div class="wrap">
-    <h2>המלצת הצוות</h2>
+    <div class="rdl"><p>מורידים את המפגש המוכן במלואו, עם ההקדמה ו"רגע לפני":</p><div class="acts"><button class="btn" type="button" data-r="0">הורדת מפגש א׳</button><button class="btn" type="button" data-r="1">הורדת מפגש ב׳</button></div><p class="status" id="rst" aria-live="polite"></p></div>
     <div class="rt" role="table" aria-label="השוואה בין שני סוגי המפגשים">
 <div class="rr rh" role="row"><span role="columnheader" class="rs0"></span><b role="columnheader" class="ra"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>מפגש א׳</b><b role="columnheader" class="rb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#f04e2d"/></svg>מפגש ב׳</b></div>
 <div class="rr goal" role="row"><div class="rs" role="rowheader"><i class="rg">★</i><span><b>מטרה</b></span></div><div class="rc ra" role="cell" data-l="מפגש א׳"><div class="ph sm"><h3>מטרת המפגש</h3><p>(מה המטרה של מפגש מסוג א׳)</p></div></div><div class="rc rb" role="cell" data-l="מפגש ב׳"><div class="ph sm"><h3>מטרת המפגש</h3><p>(מה המטרה של מפגש מסוג ב׳)</p></div></div></div>
@@ -389,7 +412,7 @@ footer img{width:220px;height:auto;display:block}
 </div>
   </div>
 </section>
-<section class="band" id="album">
+<section class="band blue" id="album">
   <div class="wrap albw">
     <div>
       <h3 class="alh">העלאת תמונות לאלבום</h3>
@@ -593,12 +616,12 @@ function drawPlan(focus){
   if($('mk'))$('mk').onclick=makePlan;
   if(focus){$('stgH').focus({preventScroll:true});$('path').scrollIntoView({behavior:rm,block:'start'})}
 }
-function planHTML(){
+function planHTML(pk=pick,ttl='מערך מפגש'){
   const intro=document.querySelector('#intro .story').cloneNode(true);intro.querySelector('#moreBtn')?.remove();const mr=intro.querySelector('#more');if(mr){mr.hidden=false;mr.removeAttribute('id')}
   const bf=[...document.querySelectorAll('#before .item')].map(d=>`<h4>${d.querySelector('h3').textContent}</h4><p>${d.querySelector('p').textContent}</p>`).join('');
   const bfl=document.querySelector('#before .lead').textContent;
-  const st=STG.map((s,i)=>{const o=s.one||s.opts[pick[i]];return `<section class="ps"><h3><span>${i+1}</span>${s.t}${s.one?'':` · ${o.n}`}</h3><p class="tm">${s.tm}</p>${o.b.replace(/<details class="why"><summary>(.*?)<\/summary>/g,'<div class="why"><h5>$1</h5>').replace(/<\/details>/g,'</div>').replace(/<a class="btn" href="([^"]+)"[^>]*>([^<]*)<\/a>/g,'$2: $1')}</section>`}).join('');
-  return `<article class="plan-doc"><header class="pd-h"><img src="${logoB.src}" alt="הרבעון הרביעי"><div><p class="pd-k">מערך מפגש</p><h2>נטענים מחדש</h2></div></header>
+  const st=STG.map((s,i)=>{const o=s.one||s.opts[pk[i]];return `<section class="ps"><h3><span>${i+1}</span>${s.t}${s.one?'':` · ${o.n}`}</h3><p class="tm">${s.tm}</p>${o.b.replace(/<details class="why"><summary>(.*?)<\/summary>/g,'<div class="why"><h5>$1</h5>').replace(/<\/details>/g,'</div>').replace(/<a class="btn" href="([^"]+)"[^>]*>([^<]*)<\/a>/g,'$2: $1')}</section>`}).join('');
+  return `<article class="plan-doc"><header class="pd-h"><img src="${logoB.src}" alt="הרבעון הרביעי"><div><p class="pd-k">${ttl}</p><h2>נטענים מחדש</h2></div></header>
 <section class="ps"><h3>על המהלך</h3>${intro.innerHTML}</section>
 <section class="ps"><h3>רגע לפני: כך כולם ירגישו בבית</h3><p>${bfl}</p>${bf}</section>
 <h3 class="pd-sub">מהלך המפגש</h3>${st}</article>`;
@@ -619,9 +642,7 @@ function makePlan(){
 drawPlan(false);
 /* accordion */
 const ACC=[['invite','הזמנה למפגש','מכינים הזמנה מעוצבת, מורידים ושולחים בווצאפ','<img id="thumb" alt="" aria-hidden="true">'],
- ['flow','בונים את המפגש בעצמכם','בוחרים בכל שלב את האפשרות שמתאימה לכם, ומקבלים מערך מלא להורדה','<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg>'],
- ['recs','המלצת הצוות','שתי אפשרויות לשני סוגי מפגשים','<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8 A40 40 0 0 0 8 48 H48Z" fill="#16c3ea"/><path d="M48 8 A40 40 0 0 1 88 48 H48Z" fill="#f04e2d"/><path d="M8 52 H48 V92 A40 40 0 0 1 8 52Z" fill="#fff"/><path d="M52 52 H88 A36 36 0 0 1 52 88Z" fill="#8dc63f"/></svg>'],
- ['album','אלבום התמונות שלנו','מצלמים במפגש ומעלים את התמונות לאלבום המשותף של כל הקהילות','<svg viewBox="0 0 96 80" aria-hidden="true"><rect x="5" y="17" width="86" height="56" rx="11" fill="none" stroke="#042e5f" stroke-width="6"/><rect x="62" y="4" width="22" height="12" rx="4" fill="#8dc63f"/><path d="M48 26 A20 20 0 0 0 48 66Z" fill="#16c3ea"/><path d="M48 26 A20 20 0 0 1 48 66Z" fill="#f04e2d"/></svg>']];
+ ['album','אלבום התמונות שלנו','מצלמים במפגש ומעלים את התמונות לאלבום המשותף של כל הקהילות','<svg viewBox="0 0 96 80" aria-hidden="true"><rect x="5" y="17" width="86" height="56" rx="11" fill="none" stroke="#fff" stroke-width="6"/><rect x="62" y="4" width="22" height="12" rx="4" fill="#8dc63f"/><path d="M48 26 A20 20 0 0 0 48 66Z" fill="#16c3ea"/><path d="M48 26 A20 20 0 0 1 48 66Z" fill="#f04e2d"/></svg>']];
 const accOpen={};
 ACC.forEach(([id,t,sub,ic])=>{const sec=$(id);sec.classList.add('acc');const body=document.createElement('div');body.className='accb';body.id=id+'B';body.hidden=true;
   while(sec.firstChild)body.appendChild(sec.firstChild);const h2=body.querySelector('h2');if(h2&&id!=='invite')h2.remove();
@@ -631,6 +652,16 @@ ACC.forEach(([id,t,sub,ic])=>{const sec=$(id);sec.classList.add('acc');const bod
   b.addEventListener('click',()=>accOpen[id](body.hidden,false));
   document.querySelectorAll(`a[href="#${id}"]`).forEach(l=>l.addEventListener('click',e=>{e.preventDefault();accOpen[id](true,true)}))});
 if(accOpen[location.hash.slice(1)])accOpen[location.hash.slice(1)](true,true);
+
+/* meeting tiles */
+const MT=[...document.querySelectorAll('.mt')];
+function openPane(id,scroll){MT.forEach(t=>{const on=t.dataset.p===id;t.setAttribute('aria-expanded',String(on));$(t.dataset.p).hidden=!on});if(id!=='flow')$('plan').hidden=true;if(scroll&&id)$(id).scrollIntoView({behavior:rm,block:'start'})}
+MT.forEach(t=>t.addEventListener('click',()=>{const on=t.getAttribute('aria-expanded')==='true';if(on){t.setAttribute('aria-expanded','false');$(t.dataset.p).hidden=true;if(t.dataset.p==='flow')$('plan').hidden=true}else openPane(t.dataset.p,true)}));
+['flow','recs'].forEach(id=>document.querySelectorAll(`a[href="#${id}"]`).forEach(l=>l.addEventListener('click',e=>{e.preventDefault();openPane(id,true)})));
+if(['flow','recs'].includes(location.hash.slice(1)))openPane(location.hash.slice(1),true);
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.r;const L=k?'ב׳':'א׳';const pk=STG.map(()=>k);
+  const doc=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>נטענים מחדש · מפגש ${L}</title><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet"><style>body{margin:24px}${PLAN_CSS}</style></head><body>${planHTML(pk,'מפגש מוכן · מפגש '+L)}</body></html>`;
+  saveFile(`נטענים-מחדש-מפגש-${k?'ב':'א'}.html`,new Blob([doc],{type:'text/html'}),$('rst'),`מפגש ${L} ירד. פותחים את הקובץ בדפדפן, ומשם אפשר גם להדפיס.`)}));
 /* album + reminders */
 const ALBUM_URL='';const TIPS=[];const SITE='https://noabrautbar-ctrl.github.io/netanim-mechadash/';const ALBUM_VIEW='https://drive.google.com/drive/folders/1LOS7Mg_1WEPriSyzDPSEV5Ifv1qBruEP';
 const ad=()=>({comm:$('a_comm').value.trim(),date:$('a_date').value,time:$('a_time').value,place:$('a_place').value.trim()});
