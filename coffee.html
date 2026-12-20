@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סליחה על השאלה · כרטיסיית הקפה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#042e5f;--cyan:#16c3ea;--orange:#f04e2d;--green:#8dc63f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blue);color:#fff;font:400 16px/1.5 Heebo,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px 48px}
+h1{font:900 30px Heebo;margin:0 0 4px;text-align:center}
+.sub{color:#cfe0f0;margin:0 0 22px;text-align:center;max-width:460px}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.08);padding:6px;border-radius:999px;margin-bottom:22px;flex-wrap:wrap;justify-content:center}
+.tab{border:0;background:transparent;color:#fff;font:800 15px Heebo;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--cyan);color:var(--blue)}
+.tab:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pane{width:min(100%,480px);display:flex;flex-direction:column;align-items:center}
+.pane[hidden]{display:none}
+.hint{color:#dbe8f5;text-align:center;margin:0 0 14px;font-size:15px}
+.card{position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);container-type:inline-size;background:#fff}
+.card img{display:block;width:100%;height:100%}
+.card textarea{position:absolute;left:3.7%;right:20.6%;border:0;background:transparent;resize:none;color:var(--blue);font:800 4.1cqw/1.25 Heebo,sans-serif;text-align:right;padding:1.6cqw 1.2cqw;outline:none;height:19.4%;overflow:hidden}
+.card textarea::placeholder{color:#9db3c9;font-weight:700}
+.card textarea:focus{box-shadow:inset 0 0 0 2px var(--cyan);border-radius:8px}
+.t0{top:21.9%}.t1{top:48.1%}.t2{top:74.3%}
+.flip{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.flip .card{border-radius:14px}
+.flip p{grid-column:1/-1;margin:0;text-align:center;color:#dbe8f5;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;margin-top:16px}
+.btn{min-height:50px;flex:1 1 180px;border-radius:999px;border:2px solid var(--cyan);background:var(--cyan);color:var(--blue);font:800 16px Heebo,sans-serif;cursor:pointer;padding:10px 20px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:#fff}
+.st{min-height:1.4em;color:#dbe8f5;font-size:14px;margin:10px 0 0;text-align:center}
+.prev{width:100%;background:#fff;border-radius:14px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.prev img{width:100%;display:block}
+</style>
+</head>
+<body>
+<h1>סליחה על השאלה</h1>
+<p class="sub">כרטיסיית הקפה: כל אחד כותב שלוש שאלות שהוא רוצה לשאול, מחלשה ועד חזקה.</p>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-p="write">✍️ כותבים</button>
+<button class="tab" role="tab" aria-selected="false" data-p="dig">📱 דיגיטלי</button>
+<button class="tab" role="tab" aria-selected="false" data-p="print">🖨️ להדפסה</button>
+</div>
+
+<section class="pane" id="write">
+<p class="hint">לוחצים על כל שורה וכותבים שאלה. אחר כך אפשר לשמור את הכרטיסייה כתמונה או לשלוח אותה.</p>
+<div class="card"><img src="coffee-bg.jpg" alt="כרטיסיית השאלה שלי: חלש, בינוני, חזק">
+<textarea class="t0" id="a0" maxlength="110" placeholder="שאלה קלילה (חלש)…" aria-label="שאלה חלשה"></textarea>
+<textarea class="t1" id="a1" maxlength="110" placeholder="שאלה קצת יותר עמוקה (בינוני)…" aria-label="שאלה בינונית"></textarea>
+<textarea class="t2" id="a2" maxlength="110" placeholder="השאלה שבאמת רציתי לשאול (חזק)…" aria-label="שאלה חזקה"></textarea>
+</div>
+<div class="acts">
+<button class="btn" id="share" type="button">שליחה בווטסאפ</button>
+<button class="btn ghost" id="save" type="button">שמירה כתמונה</button>
+<button class="btn ghost" id="clr" type="button">ניקוי</button>
+</div>
+<p class="st" id="st" aria-live="polite"></p>
+</section>
+
+<section class="pane" id="dig" hidden>
+<p class="hint">שני הצדדים של הכרטיסייה, להצגה על מסך או לשליחה לפלאפון.</p>
+<div class="flip">
+<div class="card"><img src="coffee-cover.jpg" alt="סליחה על השאלה, צד קדמי"></div>
+<div class="card"><img src="coffee-bg.jpg" alt="השאלה שלי, צד אחורי"></div>
+<p>צד קדמי · צד אחורי</p>
+</div>
+<div class="acts"><a class="btn" href="coffee-digital.pdf" download="coffee-card-digital.pdf">הורדת הגרסה הדיגיטלית (PDF)</a></div>
+</section>
+
+<section class="pane" id="print" hidden>
+<p class="hint">דף A4 עם 4 כרטיסיות. מדפיסים, גוזרים לאורך הקווים, ומחלקים לכל משתתף כרטיסייה ועט.</p>
+<div class="prev"><img src="coffee-print.jpg" alt="דף ההדפסה: 4 כרטיסיות סליחה על השאלה"></div>
+<div class="acts"><a class="btn" href="coffee-print.pdf" download="coffee-card-print.pdf">הורדת קובץ להדפסה (PDF)</a></div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==t.dataset.p)});
+const isPhone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const BOX=[[227,470],[510,752],[793,1035]];
+function wrap(ctx,txt,max){const out=[];txt.split('\n').forEach(par=>{let line='';par.split(/\s+/).filter(Boolean).forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});out.push(line)});return out.filter((l,i,a)=>l||i<a.length-1)}
+async function render(){await document.fonts.load('800 40px Heebo');const img=new Image();img.src='coffee-bg.jpg';await img.decode();
+  const c=document.createElement('canvas');c.width=1080;c.height=1080;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,1080,1080);
+  ctx.fillStyle='#042e5f';ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='middle';
+  [0,1,2].forEach(i=>{const txt=$('a'+i).value.trim();if(!txt)return;let fs=44,lines;do{ctx.font=`800 ${fs}px Heebo`;lines=wrap(ctx,txt,790);fs-=2}while(lines.length*fs*1.3>215&&fs>24);
+    const lh=(fs+2)*1.3,[y0,y1]=BOX[i],mid=(y0+y1)/2;lines.forEach((l,j)=>ctx.fillText(l,860,mid+(j-(lines.length-1)/2)*lh))});
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+function dl(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const empty=()=>![0,1,2].some(i=>$('a'+i).value.trim());
+$('save').onclick=async()=>{if(empty()){$('st').textContent='כתבו לפחות שאלה אחת קודם.';return}dl(await render(),'my-question-card.png');$('st').textContent='הכרטיסייה נשמרה כתמונה.'};
+$('share').onclick=async()=>{if(empty()){$('st').textContent='כתבו לפחות שאלה אחת קודם.';return}const blob=await render();const f=new File([blob],'my-question-card.png',{type:'image/png'});
+  if(isPhone&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'סליחה על השאלה ☕ השאלות שלי'});$('st').textContent=''}catch(e){}return}
+  dl(blob,'my-question-card.png');window.open('https://api.whatsapp.com/send?text='+encodeURIComponent('סליחה על השאלה ☕ השאלות שלי (התמונה מצורפת)'),'_blank');$('st').textContent='התמונה ירדה למחשב. מצרפים אותה בצ׳אט שנפתח בווטסאפ.'};
+$('clr').onclick=()=>{[0,1,2].forEach(i=>$('a'+i).value='');$('st').textContent=''};
+</script>
+</body>
+</html>
