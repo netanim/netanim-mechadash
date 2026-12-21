@@ -753,6 +753,19 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]'
       if(isPhone&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'סליחה על השאלה ☕ השאלות שלי'})}catch(_){}return}
       window.open('https://api.whatsapp.com/send?text='+encodeURIComponent('סליחה על השאלה ☕ השאלות שלי (התמונה מצורפת)'),'_blank');await saveFile('my-question-card.png',blob,st,'התמונה ירדה. מצרפים אותה בצ׳אט שנפתח בווטסאפ.')}
   }catch(err){st.textContent='משהו לא עבד, נסו שוב.'}});
+/* stats (GoatCounter) */
+const GC_CODE='';
+const STAT_ON=GC_CODE&&/github\.io$/.test(location.hostname);
+if(STAT_ON){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';document.head.appendChild(sc)}
+function track(name,title){if(!STAT_ON)return;const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:title||name,event:true});window.goatcounter&&window.goatcounter.count?go():setTimeout(go,1500)}
+const TRK=[['#dl','invite-download','הזמנה: הורדה'],['#wa','invite-whatsapp','הזמנה: וואטסאפ'],['#cpi','invite-copy-image','הזמנה: העתקת תמונה'],['#cp','invite-copy-text','הזמנה: העתקת נוסח'],
+ ['#mk','plan-built','בונים מפגש: הופק מערך'],['#pdl','plan-download','בונים מפגש: הורדת מערך'],['#ppr','plan-print','בונים מפגש: הדפסה'],['[data-r="0"]','ready-a-download','מפגש מוכן א׳: הורדה'],['[data-r="1"]','ready-b-download','מפגש מוכן ב׳: הורדה'],
+ ['.mt[data-p="flow"]','open-builder','פתיחת בונים מפגש'],['.mt[data-p="recs"]','open-ready','פתיחת מפגשים מוכנים'],
+ ['[data-cg="play"],[data-cg="img"]','cards-game-open','משחק הקלפים: פתיחה'],['[data-ca="print"]','coffee-print','כרטיסיית קפה: הדפסה'],['[data-ca="save"]','coffee-save','כרטיסיית קפה: שמירה'],['.bz','battery-zoom','כרטיסיית סוללה: הגדלה'],
+ ['#r1','reminder-photo','תזכורת לצלם'],['#r2','reminder-upload','תזכורת להעלות תמונות']];
+document.addEventListener('click',e=>{if(!STAT_ON)return;for(const [sel,n,t] of TRK){if(e.target.closest(sel)){track(n,t);return}}
+  const a=e.target.closest('a[href$=".pdf"]');if(a){const f=a.getAttribute('href').split('/').pop();track('pdf-'+f.replace('.pdf',''),'הורדת '+f)}
+  const ac=e.target.closest('.acch');if(ac&&ac.getAttribute('aria-expanded')==='false')track('open-'+(ac.getAttribute('aria-controls')||'row'),'פתיחת '+ac.textContent.trim().slice(0,30))},true);
 /* album + reminders */
 const ALBUM_URL='';const TIPS=['תמיד עדיף לצלם לאורך.', 'תפסו כמה שיותר אנשים בפריים, כדי שהחדר ייראה מלא.', 'אם מצלמים וידאו, עוברים לאט על החדר בלי תנועות חדות, כמו סקירה של המקום.', 'נקו את העדשה לפני שמתחילים.', 'אם יושבים יחד אנשים מגוונים, תפסו את הרגע הזה.'];const SITE='https://noabrautbar-ctrl.github.io/netanim-mechadash/';const ALBUM_VIEW='https://drive.google.com/drive/folders/1LOS7Mg_1WEPriSyzDPSEV5Ifv1qBruEP';
 const ad=()=>({comm:$('a_comm').value.trim(),date:$('a_date').value,time:$('a_time').value,place:$('a_place').value.trim()});
@@ -771,7 +784,7 @@ $('r1').addEventListener('click',()=>{const a=needDate();if(!a)return;if(!a.time
 $('r2').addEventListener('click',()=>{const a=needDate();if(!a)return;const st=parseD(a.date);st.setDate(st.getDate()+1);st.setHours(10,0,0,0);
   saveFile('תזכורת-להעלות-תמונות.ics',new Blob([ics(st,15,'להעלות את התמונות מהמפגש לאלבום','הגיע הזמן לשתף את התמונות מהמפגש באלבום התנועתי של הרבעון.\n'+SITE+'#album\nלצפייה באלבום: '+ALBUM_VIEW,0)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.86).split(',')[1])};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
-$('af').addEventListener('submit',async e=>{e.preventDefault();const a=ad();const files=[...$('a_files').files];const miss=[['a_comm',a.comm],['a_date',a.date],['a_place',a.place],['a_files',files.length]].filter(x=>!x[1]);
+$('af').addEventListener('submit',async e=>{e.preventDefault();track('album-upload','אלבום: שליחת תמונות');const a=ad();const files=[...$('a_files').files];const miss=[['a_comm',a.comm],['a_date',a.date],['a_place',a.place],['a_files',files.length]].filter(x=>!x[1]);
   if(miss.length){$('ast').textContent='חסרים פרטי חובה: קהילה, תאריך, מקום ותמונות.';$(miss[0][0]).focus();return}
   if(!ALBUM_URL){$('ast').textContent='האלבום עוד לא מחובר. אפשר לחזור לכאן בקרוב.';return}
   if(window.parent!==window){$('ast').textContent='שליחת תמונות עובדת באתר עצמו: '+SITE;return}
