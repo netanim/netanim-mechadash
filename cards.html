@@ -103,7 +103,7 @@ $('jok').onclick=async()=>{const ov=$('ov');$('jpop').hidden=true;ov.style.backg
 $('next').onclick=()=>{$('die').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});setTimeout(()=>$('die').click(),rm?0:400)};
 $('again').onclick=()=>{if(cur)show(cur)};
 $('fin').onclick=()=>show('0');
-['1','2','3','4','5','0'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=`<b style="background:${D[k].c}">${k==='0'?'★':k}</b>${D[k].n}`;b.onclick=()=>{show(k);$('card').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})};$('chips').appendChild(b)});
+['1','2','3','4','5','6','0'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=`<b style="background:${D[k].c}">${k==='0'?'★':k}</b>${D[k].n}${k==='6'?' (בוחרים חפיסה)':''}`;b.onclick=()=>{if(k==='6'){joker();return}show(k);$('card').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})};$('chips').appendChild(b)});
 ['1','2','3','4','5'].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=`<b style="background:${D[k].c}">${k}</b>${D[k].n}`;b.onclick=()=>{show(k);$('card').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})};$('jchips').appendChild(b)});
 $('howList').innerHTML=['1','2','3','4','5','6'].map(k=>`<li><b>${D[k].n}:</b> ${k==='6'?'קלף חופשי. בוחרים בעצמכם מאיזו חפיסה לשלוף.':D[k].h}</li>`).join('');
 face(1);

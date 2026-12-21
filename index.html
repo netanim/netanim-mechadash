@@ -326,6 +326,7 @@ footer img{width:220px;height:auto;display:block}
 @media(max-width:420px){.mt .ai{display:none}.mt .at b{font-size:23px}}
 @media(max-width:600px){.cgt{flex-direction:column;align-items:center}.cgt img{width:min(60vw,220px);align-self:center}.cgb{width:100%;flex:none}.cgb small{text-align:center}
 .bcard{flex-direction:column;align-items:center}.bcard figcaption{width:100%}.bcard figcaption .btn{width:100%;justify-content:center}.cof{max-width:none}}
+@media(min-width:761px){.rc.cgopen{grid-column:2/-1}.optc.cgopen{grid-column:1/-1;order:-1}}
 </style>
 </head>
 <body>
@@ -650,9 +651,9 @@ function drawPlan(focus){
     h+=`<div class="stg"><h3 id="stgH" tabindex="-1"><span class="sn">שלב ${step+1} מתוך ${STG.length}</span>${S.t}</h3><p class="tm2">${S.tm}</p>`;
     if(S.one){h+=`<div class="one">${S.one.b}</div>`}
     else{h+='<div class="opts">'+S.opts.map((o,k)=>`<div class="optc${pick[step]===k?' sel':''}${k?' b':''}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="${k?'#f04e2d':'#16c3ea'}"/></svg><p class="on">אפשרות ${k?'ב׳':'א׳'}</p><h4>${o.n}</h4><p class="od">${o.d}</p><div class="ob">${o.b}</div><button type="button" class="btn${pick[step]===k?'':' ghost'} choose" data-k="${k}" aria-pressed="${pick[step]===k}">${pick[step]===k?'נבחרה':'בוחרים באפשרות הזו'}</button></div>`).join('')+'</div>'}
-    h+=`<div class="next">${S.one?'<button class="btn" type="button" id="nx">ממשיכים לשלב הבא</button>':''}${step?'<button class="btn ghost" type="button" id="bk">לשלב הקודם</button>':''}</div></div>`;
+    h+=`<div class="next">${S.one?`<button class="btn" type="button" id="nx">לשלב הבא: ${STG[step+1]?STG[step+1].t.split(':')[0]:'סיכום'} ←</button>`:''}${step?`<button class="btn ghost" type="button" id="bk">→ לשלב הקודם: ${STG[step-1].t.split(':')[0]}</button>`:''}</div></div>`;
   } else {
-    h+=`<div class="stg fin"><h3 id="stgH" tabindex="-1">המערך שלכם מוכן</h3><ul class="sum">${STG.map((s,i)=>`<li><b>${s.t}</b><span>${s.one?'':STG[i].opts[pick[i]].n}</span></li>`).join('')}</ul><div class="next"><button class="btn big" type="button" id="mk">הפקת המערך המלא</button><button class="btn ghost" type="button" id="bk">לשלב הקודם</button></div></div>`;
+    h+=`<div class="stg fin"><h3 id="stgH" tabindex="-1">המערך שלכם מוכן</h3><ul class="sum">${STG.map((s,i)=>`<li><b>${s.t}</b><span>${s.one?'':STG[i].opts[pick[i]].n}</span></li>`).join('')}</ul><div class="next"><button class="btn big" type="button" id="mk">הפקת המערך המלא</button><button class="btn ghost" type="button" id="bk">→ לשלב הקודם: ${STG[STG.length-1].t.split(':')[0]}</button></div></div>`;
   }
   $('path').innerHTML=h;
   $('path').querySelectorAll('.sp').forEach(b=>b.onclick=()=>{step=+b.dataset.i;drawPlan(true)});
@@ -727,8 +728,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[download
   try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;await saveFile(a.getAttribute('href').split('/').pop(),await r.blob(),st,'הקובץ ירד.')}catch(_){location.href=a.href}});
 /* cards game inline */
 document.addEventListener('click',e=>{let b=e.target.closest('[data-cg]');if(!b)return;const root=b.closest('.cgm');let f=root.querySelector('iframe');const isImg=b.dataset.cg==='img';b=root.querySelector('[data-cg=play]');
-  if(f){if(isImg){f.scrollIntoView({behavior:'smooth',block:'start'});return}f.remove();b.textContent='🎲 משחקים כאן';return}
-  f=document.createElement('iframe');f.title='משחק הקלפים';f.src='cards.html?embed=1';root.appendChild(f);b.textContent='✕ סגירת המשחק';setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),150)});
+  if(f){if(isImg){f.scrollIntoView({behavior:'smooth',block:'start'});return}f.remove();const cl=root.closest('.cgopen');if(cl)cl.classList.remove('cgopen');b.textContent='🎲 משחקים כאן';return}
+  const cell=root.closest('.rc,.optc');if(cell)cell.classList.add('cgopen');f=document.createElement('iframe');f.title='משחק הקלפים';f.src='cards.html?embed=1';root.appendChild(f);b.textContent='✕ סגירת המשחק';setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),150)});
 addEventListener('message',e=>{if(!e.data||!e.data.cardsH)return;document.querySelectorAll('.cgm iframe').forEach(f=>{if(f.contentWindow===e.source)f.style.height=(e.data.cardsH+10)+'px'})});
 /* coffee card */
 const CBOX=[[227,470],[510,752],[793,1035]];
